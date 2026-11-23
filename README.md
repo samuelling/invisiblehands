@@ -4,7 +4,7 @@ Move one app's controls from another app, anywhere on the internet.
 
 An app that includes Invisible Hands lists its controls. Anyone in the same **room** can set them, swing them with an LFO, or fire an envelope at them, and can hear the app's own outputs coming back. It is control voltage with a phone line in the middle.
 
-**Website, kit and console: https://samuelling.github.io/InvisibleHands/** (GitHub Pages, from `main`). In the December 2026 megaZINE.
+**Website, kit and console: https://linglab.org/invisiblehands/** (GitHub Pages, from `main`). In the December 2026 megaZINE.
 
 - `invisible-hands.js`: the one file a web app adds. No dependencies. Also runs in Node 22+.
 - `INVISIBLE_HANDS.md`: instructions for Claude. Drop it in a project and say "Read INVISIBLE_HANDS.md and add Invisible Hands to this app."

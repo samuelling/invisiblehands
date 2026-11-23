@@ -152,6 +152,6 @@ final class InvisibleHands {
 
 ## Testing your client
 
-- Open the console at `https://samuelling.github.io/InvisibleHands/console/?room=<code>` with the same room: your controls should appear, the sliders and LFO buttons should move them, and your outputs should meter.
+- Open the console at `https://linglab.org/invisiblehands/console/?room=<code>` with the same room: your controls should appear, the sliders and LFO buttons should move them, and your outputs should meter.
 - Or from a terminal: `python invisible_hands.py peers <code>` lists what's in the room, `python invisible_hands.py lfo <code> app:<slug> <param>` swings one control, `python invisible_hands.py listen <code>` prints outputs.
 - For a local relay: `cd relay && npm install && npm run dev`, then use `ws://localhost:8787` as the relay.

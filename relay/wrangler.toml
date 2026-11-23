@@ -5,7 +5,7 @@ compatibility_date = "2026-06-01"
 # Anyone can connect, no key needed. These are the editors' sites, which may use the keys page (/admin).
 # "http://localhost:*" matches any port.
 [vars]
-HOUSE_ORIGINS = "https://samuelling.github.io https://crumplabsandbox.github.io https://megazine.org https://megazinehq.github.io http://localhost:* http://127.0.0.1:*"
+HOUSE_ORIGINS = "https://linglab.org https://samuelling.github.io https://crumplabsandbox.github.io https://megazine.org https://megazinehq.github.io http://localhost:* http://127.0.0.1:*"
 # The month's ceiling, in incoming frames, for everyone together. 20 frames bill as one Durable Objects
 # request and the Workers Paid plan includes 1,000,000 a month, so 18M frames stays inside it.
 MONTHLY_FRAMES = "18000000"

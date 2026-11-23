@@ -134,7 +134,7 @@ td code { word-break: break-all; }
     call('/keys', body).then(function (k) {
       $('made').hidden = false; $('newkey').textContent = k.key;
       var where = (k.origins.length ? 'It works from ' + k.origins.join(' and ') : '') + (k.native ? (k.origins.length ? ', and from programs (keep it private: an environment variable, not public code)' : 'It works from programs. Keep it private: an environment variable, not public code') : '') + '.';
-      $('reply').textContent = 'Hi ' + (k.owner || '') + ',\n\nHere is your Invisible Hands key' + (k.app ? ' for ' + k.app : '') + ':\n\n    ' + k.key + '\n\n' + where + '\n\nIn a web page: InvisibleHands.create({ ..., key: \'' + k.key + '\' })\nIn Python: Hands(..., key=\'' + k.key + '\')\n\nIt comes with ' + fmt(k.editor ? 0 : k.monthly) + ' frames a month. The libraries bundle moves into frames for you; if you hit the ceiling, write back.\nDocs: https://samuelling.github.io/InvisibleHands/docs/\n\nSam & Matt, megaZINE';
+      $('reply').textContent = 'Hi ' + (k.owner || '') + ',\n\nHere is your Invisible Hands key' + (k.app ? ' for ' + k.app : '') + ':\n\n    ' + k.key + '\n\n' + where + '\n\nIn a web page: InvisibleHands.create({ ..., key: \'' + k.key + '\' })\nIn Python: Hands(..., key=\'' + k.key + '\')\n\nIt comes with ' + fmt(k.editor ? 0 : k.monthly) + ' frames a month. The libraries bundle moves into frames for you; if you hit the ceiling, write back.\nDocs: https://linglab.org/invisiblehands/docs/\n\nSam & Matt, megaZINE';
       ['owner', 'appn', 'origins', 'note', 'monthly'].forEach(function (id) { $(id).value = ''; }); $('native').checked = $('editor').checked = false;
       return load();
     }, function (e) { $('make-err').textContent = e.message; });

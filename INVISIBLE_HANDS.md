@@ -3,7 +3,7 @@
 > **For the person reading this:** put this file in your project and tell your Claude:
 > *"Read INVISIBLE_HANDS.md and add Invisible Hands to this app."*
 > It will ask you what should be movable if it can't tell, then wire it up and give you a link to test with.
-> Website: https://samuelling.github.io/InvisibleHands/ · Source: https://github.com/samuelling/InvisibleHands
+> Website: https://linglab.org/invisiblehands/ · Source: https://github.com/samuelling/InvisibleHands
 
 ---
 
@@ -56,10 +56,10 @@ Clamp before mapping. Use logarithmic mapping for anything a person hears or see
 
 ## Step 3. Add it (web apps)
 
-Load the one file. Prefer a vendored copy so the app keeps working if a URL moves: download `https://samuelling.github.io/InvisibleHands/invisible-hands.js` into the project next to the app's other scripts. Linking it directly also works:
+Load the one file. Prefer a vendored copy so the app keeps working if a URL moves: download `https://linglab.org/invisiblehands/invisible-hands.js` into the project next to the app's other scripts. Linking it directly also works:
 
 ```html
-<script src="https://samuelling.github.io/InvisibleHands/invisible-hands.js"></script>
+<script src="https://linglab.org/invisiblehands/invisible-hands.js"></script>
 ```
 
 In an ES-module app, import it for its side effect: `import './invisible-hands.js';` then use `globalThis.InvisibleHands`. It has no dependencies and also runs under Node 22+ (which has a global `WebSocket`).
@@ -106,7 +106,7 @@ speedLabel.append(hands.tag('speed'));   // the Invisible Hands mark: grey unlin
 toolbar.append(hands.badge());           // optional: a button with the mark that opens the panel
 ```
 
-Only controls that are actually offered get a tag. `InvisibleHands.icon({ size: 24 })` draws the mark alone if the app needs it somewhere else. The look is described at https://samuelling.github.io/InvisibleHands/brand/.
+Only controls that are actually offered get a tag. `InvisibleHands.icon({ size: 24 })` draws the mark alone if the app needs it somewhere else. The look is described at https://linglab.org/invisiblehands/brand/.
 
 `panel()` returns a plain element that takes the host page's font and colour. Once in a room it also offers **Bring in MEGA·CV**, which opens that modular synth in the same room for richer modulation; leave it on unless the person says otherwise (`create({ megacv: false })` hides it). Put it where the app keeps its settings or behind a small button (a hand icon, or the word "Hands"). Don't put it over the main view by default. If you build your own UI instead, use `hands.status`, `hands.room`, `hands.peers`, `hands.inviteUrl()`, `hands.join(code)`, `hands.newRoom()`, `hands.leave()`, and the `hands.allow` switch.
 
@@ -116,7 +116,7 @@ Never insert another app's `name`, `label` or `id` into the page as HTML. Use `t
 
 ## Step 4. Sending (sources)
 
-First check the person needs one. Wiring two apps directly is what the console's patch matrix does (https://samuelling.github.io/InvisibleHands/console/), and MEGA·CV (https://crumplabsandbox.github.io/mega-cv/) is the best general modulator for Invisible Hands. Write a source only when the app itself should do the turning.
+First check the person needs one. Wiring two apps directly is what the console's patch matrix does (https://linglab.org/invisiblehands/console/), and MEGA·CV (https://crumplabsandbox.github.io/mega-cv/) is the best general modulator for Invisible Hands. Write a source only when the app itself should do the turning.
 
 ```js
 const hands = InvisibleHands.create({ app: 'my-lfo', name: 'My LFO' });   // params can be empty
@@ -150,7 +150,7 @@ Timing rules:
 ## Step 6. Test it, then tell the person
 
 1. Run the app. Open the panel and press **Start a room** (or open the app with `?room=test-<anything>`). To test offline, run the relay locally (`cd relay && npm install && npm run dev`) and open the app with `?relay=ws://localhost:8787`.
-2. Open the **console** in another tab or on a phone with the same room: `https://samuelling.github.io/InvisibleHands/console/?room=<code>`. The app's controls appear there; drag one, press LFO, press Env. Its outputs show as meters.
+2. Open the **console** in another tab or on a phone with the same room: `https://linglab.org/invisiblehands/console/?room=<code>`. The app's controls appear there; drag one, press LFO, press Env. Its outputs show as meters.
 3. Check: every exposed control moves the app, the app's own UI follows, and its tag jumps; the panel shows Linked; unticking "Let others move my controls" stops remote moves at once; outputs meter in the console; nothing breaks when the console leaves or the network drops (the library reconnects by itself).
 4. If you can't open a browser yourself, say so and give the person these steps.
 

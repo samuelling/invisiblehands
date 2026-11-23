@@ -2,7 +2,7 @@
 
 This repo is the source of Invisible Hands and its website. (To add Invisible Hands to some other app, read `INVISIBLE_HANDS.md` instead.)
 
-- **The website is this repo on GitHub Pages**, from `main`, root: https://samuelling.github.io/InvisibleHands/. `index.html` is the landing page (megaZINE look: same tokens and fonts as megazine.org), `console/` the console, and every file is downloadable from there. People link `invisible-hands.js` straight from it, so `main` must always work: run both test suites before pushing.
+- **The website is this repo on GitHub Pages**, from `main`, root: https://linglab.org/invisiblehands/. `index.html` is the landing page (megaZINE look: same tokens and fonts as megazine.org), `console/` the console, and every file is downloadable from there. People link `invisible-hands.js` straight from it, so `main` must always work: run both test suites before pushing.
   - `cd relay && npm install && npm test`
   - `cd python && python3 test_invisible_hands.py` (needs `pip install websockets`)
 - `invisible-hands-kit.zip` is generated: rerun `python3 tools/make_kit.py` and commit it with any change to the files it holds.

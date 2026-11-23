@@ -32,7 +32,7 @@ The other app received the patch just as smoothly in both runs: 20 moves a secon
 ### 1. Swap in the current library
 
 ```sh
-curl -o js/net/invisible-hands.js https://samuelling.github.io/InvisibleHands/invisible-hands.js
+curl -o js/net/invisible-hands.js https://linglab.org/invisiblehands/invisible-hands.js
 ```
 
 Keep it unchanged, as now. Nothing in `hands.js` has to change for the swap: `create`, `join`, `leave`, `newRoom`, `inviteUrl`, `set`, `mod`, `peers`, `room`, `status` and `error` all behave as before. Two differences:
@@ -122,7 +122,7 @@ What stays the same: the worker timer, so sends keep their pace in a background 
 
 ## Check it
 
-Open MEGA·CV, load a Hands preset, join a room, and open a second app in the same room (any Chamber site, or https://samuelling.github.io/InvisibleHands/console/). Then paste this into the browser console:
+Open MEGA·CV, load a Hands preset, join a room, and open a second app in the same room (any Chamber site, or https://linglab.org/invisiblehands/console/). Then paste this into the browser console:
 
 ```js
 let n = 0; const s = WebSocket.prototype.send;
@@ -143,6 +143,6 @@ To test against a local relay instead of the live one, clone https://github.com/
 
 ## More
 
-- The protocol, limits and "Saving frames": https://samuelling.github.io/InvisibleHands/SPEC.md
-- The library guide for Claude: https://samuelling.github.io/InvisibleHands/INVISIBLE_HANDS.md
+- The protocol, limits and "Saving frames": https://linglab.org/invisiblehands/SPEC.md
+- The library guide for Claude: https://linglab.org/invisiblehands/INVISIBLE_HANDS.md
 - Questions for Sam: the megaZINE `HANDOFF.md`, or the BBS.

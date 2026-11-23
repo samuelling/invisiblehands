@@ -92,4 +92,4 @@ jobs:
           done
           [ "${ok:-}" = 1 ] || { echo "::error::$status did not answer open:true."; exit 1; }
           node test.mjs "$RELAY"
-          echo "Relay live: $RELAY · dashboard: https://samuelling.github.io/InvisibleHands/dashboard/" >> "$GITHUB_STEP_SUMMARY"
+          echo "Relay live: $RELAY · dashboard: https://linglab.org/invisiblehands/dashboard/" >> "$GITHUB_STEP_SUMMARY"

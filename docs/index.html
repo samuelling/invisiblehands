@@ -70,7 +70,7 @@
 <p class="for">For a web page with things worth turning. About fifteen minutes.</p>
 <ol class="steps">
   <li><b>Add the file</b><p>One script, no dependencies. Link it, or better, download it next to your other scripts so your app never depends on our address:</p>
-    <div class="codewrap"><pre class="code" id="w1">&lt;script src="https://samuelling.github.io/InvisibleHands/invisible-hands.js"&gt;&lt;/script&gt;</pre><button class="copy" type="button" data-copy="w1">Copy</button></div>
+    <div class="codewrap"><pre class="code" id="w1">&lt;script src="https://linglab.org/invisiblehands/invisible-hands.js"&gt;&lt;/script&gt;</pre><button class="copy" type="button" data-copy="w1">Copy</button></div>
     <p>In a module-based app: <code>import './invisible-hands.js';</code> and then use <code>globalThis.InvisibleHands</code>.</p></li>
   <li><b>Pick your knobs</b><p>Write down 4 to 20 things a stranger could enjoy turning: speeds, sizes, colours, densities, random seeds, on/off switches, a button that fires something. Leave out anything that deletes, saves, buys, records, navigates away, or flashes the screen fast.</p>
     <p>Give each one an <b>id</b> that never changes (<code>spatialFreq</code>), a <b>label</b> people read (<code>Spatial frequency</code>), and a <b>kind</b>: <code>cont</code> for a dial, <code>toggle</code> for a switch, <code>trig</code> for a button.</p></li>
@@ -144,7 +144,7 @@ hands.ramp('app:gaborgrove', 'burst', [[5, 1], [400, 0]], hands.serverNow() + 80
 <p class="for">Desktop tools, scripts, Blender, TouchDesigner, a Raspberry Pi, data feeds.</p>
 <ol class="steps">
   <li><b>Get the file and one package</b><div class="codewrap"><pre class="code" id="p1">pip install websockets
-curl -O https://samuelling.github.io/InvisibleHands/python/invisible_hands.py</pre><button class="copy" type="button" data-copy="p1">Copy</button></div></li>
+curl -O https://linglab.org/invisiblehands/python/invisible_hands.py</pre><button class="copy" type="button" data-copy="p1">Copy</button></div></li>
   <li><b>Try it from the command line</b><div class="codewrap"><pre class="code" id="p2">python invisible_hands.py peers  moss-kiln-opal-fern-42                     <span class="c"># who's there</span>
 python invisible_hands.py lfo    moss-kiln-opal-fern-42 app:gaborgrove spread --rate 0.3
 python invisible_hands.py listen moss-kiln-opal-fern-42                     <span class="c"># everyone's outputs</span></pre><button class="copy" type="button" data-copy="p2">Copy</button></div><p>Add <code>--relay ws://localhost:8787</code> to use a relay on your own computer.</p></li>
@@ -165,7 +165,7 @@ hands.ramp('app:gaborgrove', 'burst', [(5, 1), (400, 0)], at=hands.server_now() 
 <p class="for">Anything that speaks OSC can join through a small bridge.</p>
 <ol class="steps">
   <li><b>Install the bridge</b><div class="codewrap"><pre class="code" id="b1">pip install websockets python-osc
-curl -O https://samuelling.github.io/InvisibleHands/python/invisible_hands.py</pre><button class="copy" type="button" data-copy="b1">Copy</button></div></li>
+curl -O https://linglab.org/invisiblehands/python/invisible_hands.py</pre><button class="copy" type="button" data-copy="b1">Copy</button></div></li>
   <li><b>Start it in a room, naming your knobs</b><div class="codewrap"><pre class="code" id="b2">python invisible_hands.py osc moss-kiln-opal-fern-42 --param cutoff --param warp</pre><button class="copy" type="button" data-copy="b2">Copy</button></div><p>It listens for OSC on UDP 9000 and sends to 127.0.0.1:9001 (change with <code>--listen</code>, <code>--host</code>, <code>--port</code>).</p></li>
   <li><b>Send moves into the room</b>
     <table><tr><th>Send this OSC</th><th>to do</th></tr>
