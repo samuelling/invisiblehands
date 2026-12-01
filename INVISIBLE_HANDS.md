@@ -140,6 +140,8 @@ Timing rules:
 - When you stop modulating a control, send `mod` with `0` (or a final `set`) so it doesn't stay where you happened to leave it. When a new peer joins, re-send current values: it has never heard them. Don't add "keep-alive" re-sends of unchanged values.
 - If `hands.status` becomes `'error'`, the relay refused for a reason retrying won't fix (the relay's monthly allowance is used up, or a key it doesn't know). Show `hands.error` to the person; don't loop.
 
+**Same computer, same website:** apps in the same room, in tabs of one browser on one origin, reach each other directly through the browser (the library's local lane, see `SPEC.md`): instantly, every frame if you like, and at no cost to the relay. You don't have to do anything for it, and the timing rules above are only for the relay. So a source that wants tight timing can send to a local peer every animation frame: check `hands.isLocal(peer)` and throttle to the rules above only for peers that are not.
+
 ## Step 5. Not a web page?
 
 - **Python** (desktop tools, TouchDesigner, Blender, a Raspberry Pi, a data feed): use `invisible_hands.py` from the kit (`pip install websockets`). Same API: `hands.param(...)`, `hands.out(...)`, `hands.start(code)`, `hands.set/mod/ramp(...)`. Use `start(code, poll=True)` and call `hands.poll()` every frame when the host app is single-threaded (Blender, TouchDesigner, pygame), so `set` runs on the host's thread.

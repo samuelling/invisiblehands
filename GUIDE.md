@@ -85,6 +85,10 @@ A new `set` or `ramp` on the same control replaces a running ramp.
 4. Stay under the relay's rate: a burst of 240, refilling at 120 per second per connection. Over that you get `{"t":"error","code":"rate"}` and messages are dropped; keep it up and the connection is closed (4008).
 5. Send `mod` with `0` when you stop. Re-send current values when someone joins.
 
+## Same computer, same website
+
+The JavaScript library also talks to peers in tabs of the same browser on the same website directly, over a `BroadcastChannel` (`invisible-hands/<room>`), and only uses the relay for everyone else. A client written from this guide doesn't need to: it uses the relay, as everything outside a browser does. `SPEC.md` describes the lane if you want to join it from a browser page of your own.
+
 ## Swift (a sketch)
 
 Not yet compiled; a starting point for an iPhone app. `URLSessionWebSocketTask` is built in.

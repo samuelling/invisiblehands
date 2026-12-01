@@ -79,11 +79,20 @@ The JavaScript and Python libraries do all four.
 
 ## Timing
 
-The internet adds delay and jitter, typically 30 to 150 ms.
+The internet adds delay and jitter, typically 30 to 150 ms. (Apps in tabs of one browser on one website skip it: see the local lane below.)
 
 - **Slow movement** (LFOs, sweeps, a hand on a slider): send `set` or `mod` at 20 to 30 a second. The receiver may smooth.
 - **Sharp movement** (envelopes, gates): send one `ramp`. The destination plays the shape against its own clock, so jitter cannot roughen it.
 - **Together across machines**: give the ramp an `at` time on the relay's clock, a little in the future (`now + 80`). Each destination converts it to its own clock. Estimate the relay clock from `welcome.now`, refined by `ping`: `offset = pong.now - (sent + received) / 2`.
+
+## Same computer: the local lane
+
+The JavaScript library has a second way to reach peers, alongside the relay. Apps in the same room, open in tabs of one browser and served from one website (one origin), find each other on a `BroadcastChannel` named `invisible-hands/<room>` and send their messages there directly. Nothing changes on the wire, and peers elsewhere are still reached through the relay.
+
+- On `welcome`, each app posts `{"t":"here","from":<its relay id>,"app":…,"name":…,"ask":true}` on the channel; others answer with `here` (no `ask`) and send it their `describe`. `{"t":"gone","from":…}` when it leaves.
+- `set`, `mod`, `ramp`, `state` and `describe` for a local peer go over the channel only, with `from` added. To everyone, or to `app:<slug>`, they go over the channel and, if a matching peer is elsewhere, through the relay too. A copy arriving through the relay from a local peer is dropped, so nothing is applied twice.
+- Outputs go over the channel as often as they change, up to 60 a second; through the relay at the usual 15 a second, and only when someone elsewhere is listening.
+- The lane is instant and costs the relay nothing. Other programs (Python, native apps) and other websites use the relay as before. `create({ local: false })` turns the lane off; `hands.isLocal(peer)` says whether a peer is on it.
 
 ## Rules for an app that can be moved
 

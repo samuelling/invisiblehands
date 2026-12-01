@@ -24,6 +24,8 @@ hands.mod('app:gaborgrove', 'spread', 0.2)                        # move someone
 - `await hands.run(code)` inside an asyncio program.
 - `hands.on('peers' | 'state' | 'status' | 'in' | 'error', fn)`, `hands.peers`, `hands.allow = False`, `hands.recenter(id)`, `hands.server_now()`, `hands.leave()`.
 
+The JavaScript library's local lane (tabs on one website reaching each other directly) is browser-only: a Python program always goes through the relay.
+
 `hands.status` is `'error'` (and `hands.error` says why) if the relay refuses, for instance when its monthly allowance is used up. It doesn't retry those.
 
 ## Command line
